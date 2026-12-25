@@ -1,6 +1,6 @@
 # 夸克猎手 · Quark Hunter
 
-[项目仓库](https://github.com/wangzichang333/quark-hunter) · [MIT License](LICENSE)
+[项目仓库](https://github.com/wangzichang333/quark-hunter) · [下载发布包](https://github.com/wangzichang333/quark-hunter/releases/latest) · [MIT License](LICENSE)
 
 一个本地运行的夸克网盘资源搜索小工具：**多源并行搜索 → 中文相似度排序 → 链接存活校验 → 一键转存 / 复制链接**。
 
@@ -380,6 +380,7 @@ node scripts/smoke.mjs 流浪地球2
 仓库地址：[github.com/wangzichang333/quark-hunter](https://github.com/wangzichang333/quark-hunter)。
 
 - **更新代码**：双击项目根目录的 `发布到GitHub.cmd`。脚本会暂存所有已跟踪文件的改动，有变更时自动创建 commit 并推送到 `origin`。
+- **下载发布包**：在 [Releases](https://github.com/wangzichang333/quark-hunter/releases) 下载 Windows 桌面组件压缩包（包含 `desktop/pydeps/`）。
 - **换一台机器**：安装 Git 与 GitHub CLI 后执行 `gh auth login --hostname github.com --git-protocol https --web`，再 `git clone` 仓库即可继续使用同一套流程。
 - **不会上传**：`data/`（可能包含 Cookie）、`research4/`（第三方调研源码）、`node_modules/`、日志、Python 缓存和 zip 包；这些都已写入 [`.gitignore`](.gitignore)。
 
