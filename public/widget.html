@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="夸克猎手桌面悬浮组件">
+  <title>夸克猎手 · 桌面组件</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/widget.css">
+</head>
+<body data-view="idle" data-mode="all">
+  <div class="widget-shell">
+    <div class="widget" id="widget">
+      <header class="titlebar drag-region">
+        <div class="brand">
+          <img class="brand-icon" src="/favicon.svg" alt="">
+          <span class="brand-name">夸克猎手</span>
+        </div>
+        <div class="window-controls" role="group" aria-label="窗口控制">
+          <button type="button" class="window-button" id="themeButton" title="切换浅色 / 深色" aria-label="切换主题">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z"></path></svg>
+          </button>
+          <button type="button" class="window-button" id="pinButton" title="始终置顶" aria-label="始终置顶" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-.7 6 3.2 2.4V15H6.5v-2.6L9.7 10 9 4Z"></path><path d="M12 15v5"></path></svg>
+          </button>
+          <button type="button" class="window-button" id="hideButton" title="收起组件" aria-label="收起组件">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="widget-body">
+        <section class="hero" id="hero" aria-labelledby="heroTitle">
+          <p class="hero-eyebrow" id="heroEyebrow">资源搜索</p>
+          <h1 id="heroTitle">想找什么？</h1>
+          <p class="hero-sub" id="heroSub">影视、游戏与更多公开资源，一次搜索。</p>
+        </section>
+
+        <form class="search" id="searchForm" autocomplete="off" role="search">
+          <svg class="icon search-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+          <label class="sr-only" for="searchInput">搜索关键词</label>
+          <input id="searchInput" type="text" maxlength="80" spellcheck="false" enterkeyhint="search" placeholder="搜索电影、剧集、游戏、课程…" autocomplete="off">
+          <button type="button" class="search-tool" id="pasteButton" title="读取剪贴板" aria-label="读取剪贴板">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4.5" width="8" height="3.2" rx="1"></rect><path d="M7.2 6H5.8A1.8 1.8 0 0 0 4 7.8v11.4A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V7.8A1.8 1.8 0 0 0 18.2 6h-1.4"></path></svg>
+          </button>
+          <button type="button" class="search-tool" id="clearButton" title="清空" aria-label="清空" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg>
+          </button>
+          <button type="submit" class="search-submit" id="searchButton" title="搜索" aria-label="搜索">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"></path></svg>
+          </button>
+        </form>
+
+        <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="资源类型">
+          <button type="button" class="mode-tab is-active" data-mode="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="mode-tab" data-mode="film" role="tab" aria-selected="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.2" width="17" height="13.6" rx="3.2"></rect><path d="M8 5.2v13.6M16 5.2v13.6M3.5 9.6H8M3.5 14.4H8M16 9.6h4.5M16 14.4h4.5"></path></svg>
+            <span>影视</span>
+          </button>
+          <button type="button" class="mode-tab" data-mode="game" role="tab" aria-selected="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 8.2h9.4a4.2 4.2 0 0 1 4.1 3.4l.8 4.3a2.4 2.4 0 0 1-4.2 2l-1.1-1.2H7.7l-1.1 1.2a2.4 2.4 0 0 1-4.2-2l.8-4.3a4.2 4.2 0 0 1 4.1-3.4Z"></path><path d="M8 11v2.8M6.6 12.4h2.8M15.5 11.8h.01M17.1 13h.01"></path></svg>
+            <span>游戏</span>
+          </button>
+        </div>
+
+        <div class="idle-extra" id="idleExtra">
+          <section class="library" aria-labelledby="libraryTitle">
+            <div class="section-head">
+              <span id="libraryTitle">资源库</span>
+            </div>
+            <div class="library-grid">
+              <button type="button" class="library-card film" data-mode="film">
+                <span class="library-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.2" width="17" height="13.6" rx="3.2"></rect><path d="M8 5.2v13.6M16 5.2v13.6M3.5 9.6H8M3.5 14.4H8M16 9.6h4.5M16 14.4h4.5"></path></svg>
+                </span>
+                <span class="library-count" id="filmSourceCount">13 个来源</span>
+                <span class="library-copy">
+                  <strong>影视</strong>
+                  <small>电影 · 剧集 · 动漫</small>
+                </span>
+              </button>
+              <button type="button" class="library-card game" data-mode="game">
+                <span class="library-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 8.2h9.4a4.2 4.2 0 0 1 4.1 3.4l.8 4.3a2.4 2.4 0 0 1-4.2 2l-1.1-1.2H7.7l-1.1 1.2a2.4 2.4 0 0 1-4.2-2l.8-4.3a4.2 4.2 0 0 1 4.1-3.4Z"></path><path d="M8 11v2.8M6.6 12.4h2.8M15.5 11.8h.01M17.1 13h.01"></path></svg>
+                </span>
+                <span class="library-count" id="gameSourceCount">8 个来源</span>
+                <span class="library-copy">
+                  <strong>游戏</strong>
+                  <small>PC · Switch · 复古</small>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section class="suggest-section" aria-label="搜索建议">
+            <div class="idle-label">试试这些</div>
+            <div class="chips" id="suggestions">
+              <button type="button" class="chip" data-query="流浪地球">流浪地球</button>
+              <button type="button" class="chip" data-query="三体">三体</button>
+              <button type="button" class="chip" data-query="黑神话">黑神话</button>
+              <button type="button" class="chip" data-query="艾尔登法环">艾尔登法环</button>
+            </div>
+          </section>
+
+          <div class="recent-row" id="recentRow" hidden></div>
+        </div>
+
+        <button type="button" class="source-summary" id="sourceSummary" aria-haspopup="true" aria-expanded="false">
+          <span class="source-dots" id="sourceDots" aria-hidden="true"></span>
+          <span class="source-text" id="sourceText">正在连接搜索源…</span>
+          <svg class="icon source-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+        </button>
+
+        <div class="notice" id="notice" hidden></div>
+        <main class="results" id="results" aria-live="polite"></main>
+      </div>
+
+      <footer class="footer">
+        <span class="footer-note" id="footerNote">本地运行 · 结果来自公开分享</span>
+        <div class="footer-actions">
+          <button type="button" class="footer-button" id="settingsButton" title="设置" aria-label="设置">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9.07 4.7h.08A1.7 1.7 0 0 0 10.2 3.14V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"></path></svg>
+          </button>
+          <button type="button" class="footer-button" id="openFullButton" title="打开完整页面" aria-label="打开完整页面">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5"></path><path d="M20 14v4.2A1.8 1.8 0 0 1 18.2 20H5.8A1.8 1.8 0 0 1 4 18.2V5.8A1.8 1.8 0 0 1 5.8 4H10"></path></svg>
+          </button>
+        </div>
+      </footer>
+
+      <aside class="source-panel" id="sourcePanel" hidden></aside>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script type="module" src="/widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="夸克猎手浮窗搜索">
+  <title>夸克猎手 · 浮窗</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/mini.css">
+</head>
+<body class="mini">
+  <header class="mini-bar">
+    <a class="mini-brand" href="/" target="_blank" rel="noopener noreferrer">夸克猎手</a>
+    <span class="mini-source" id="miniSource">15 个源</span>
+    <button type="button" class="mini-icon" data-action="open-main" aria-label="打开完整版" title="打开完整版">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4h5v5M16 4l-7 7"></path>
+        <path d="M16 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"></path>
+      </svg>
+    </button>
+  </header>
+
+  <form class="mini-search" id="miniSearch" autocomplete="off">
+    <svg class="mini-glyph" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <circle cx="8.8" cy="8.8" r="5.4"></circle>
+      <path d="m13 13 3.4 3.4"></path>
+    </svg>
+    <label class="sr-only" for="miniInput">搜索关键词</label>
+    <input id="miniInput" type="search" maxlength="80" spellcheck="false" placeholder="搜索或粘贴关键词" enterkeyhint="search">
+    <button type="button" class="mini-paste" data-action="paste" title="从剪贴板粘贴" aria-label="从剪贴板粘贴">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6.5" y="3.5" width="7" height="3" rx="1"></rect>
+        <path d="M6 5H4.5A1.5 1.5 0 0 0 3 6.5v9A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 15.5 5H14"></path>
+      </svg>
+    </button>
+    <button type="submit" class="mini-submit" id="miniSearchButton">搜索</button>
+  </form>
+
+  <div class="mini-notice" id="miniNotice" hidden></div>
+
+  <main class="mini-main" id="miniMain">
+    <section class="mini-best" id="miniBest" hidden>
+      <div class="mini-best-top">
+        <span>最佳匹配</span>
+        <span class="mini-score" id="miniScore">--<small>分</small></span>
+      </div>
+      <h2 id="miniTitle">—</h2>
+      <p id="miniMeta"></p>
+      <div class="mini-actions" id="miniActions">
+        <button type="button" class="mini-action primary" data-action="save">转存</button>
+        <button type="button" class="mini-action" data-action="copy">复制链接</button>
+        <a class="mini-action quiet" data-action="open" id="miniOpen" target="_blank" rel="noopener noreferrer">打开</a>
+      </div>
+    </section>
+
+    <section class="mini-list" id="miniList" aria-live="polite">
+      <div class="mini-placeholder" id="miniPlaceholder">
+        <p>一个关键词，搜遍公开索引。</p>
+        <span>⌘K 聚焦 · 回车搜索</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mini-footer">
+    <span id="miniSummary">输入关键词开始</span>
+    <button type="button" class="mini-link" data-action="open-settings">设置</button>
+  </footer>
+
+  <div class="mini-toast-region" id="miniToast" role="status" aria-live="polite"></div>
+  <script type="module" src="/mini.js"></script>
+</body>
+</html>

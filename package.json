@@ -1,0 +1,23 @@
+{
+  "name": "quark-hunter",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "description": "夸克猎手：多引擎夸克网盘资源聚合搜索与一键转存工具",
+  "license": "MIT",
+  "author": "wangzichang333",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wangzichang333/quark-hunter.git"
+  },
+  "homepage": "https://github.com/wangzichang333/quark-hunter#readme",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}

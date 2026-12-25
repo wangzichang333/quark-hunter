@@ -1,0 +1,5 @@
+# Windows 桌面组件外壳（Python 3.12 / Windows 10+，依赖已随项目放在 pydeps/）
+pywebview>=6.2
+pystray>=0.19
+pyperclip>=1.9
+Pillow>=10

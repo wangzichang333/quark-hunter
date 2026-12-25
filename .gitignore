@@ -1,0 +1,12 @@
+data/
+node_modules/
+*.log
+.DS_Store
+research/
+research4/
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+*.zip

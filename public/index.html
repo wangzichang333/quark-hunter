@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="夸克猎手：一个关键词，搜索多个公开网盘索引，按匹配度排序，一键转存到夸克网盘。">
+  <title>夸克猎手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/" aria-label="夸克猎手首页">夸克猎手</a>
+      <div class="nav-actions">
+        <button type="button" class="nav-float" data-action="open-mini" title="打开浮窗搜索">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="12" rx="2.5"></rect>
+            <path d="M7 8h6M7 11.5h3.5"></path>
+          </svg>
+          <span>浮窗</span>
+        </button>
+        <button type="button" class="nav-link" data-action="open-settings">设置</button>
+        <button type="button" class="icon-button" data-action="toggle-theme" aria-label="切换外观" title="切换外观">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.2"></circle>
+            <path d="M10 2.5v1.4M10 16.1v1.4M2.5 10h1.4M16.1 10h1.4M4.7 4.7l1 1M14.3 14.3l1 1M4.7 15.3l1-1M14.3 5.7l1-1"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M16.8 12.2A7 7 0 0 1 7.8 3.2a7 7 0 1 0 9 9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" id="top">
+      <p class="kicker">夸克网盘 · 多源搜索</p>
+      <h1>一个关键词，<br>找到你要的。</h1>
+      <p class="sub">同时扫描 15 个网盘索引，合并去重、按匹配度排序。复制链接，或直接转存到你的网盘。</p>
+
+      <form class="search-box" id="searchForm" autocomplete="off">
+        <svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.6"></circle>
+          <path d="m15.7 15.7 4.1 4.1"></path>
+        </svg>
+        <label class="sr-only" for="searchInput">搜索关键词</label>
+        <input id="searchInput" name="q" type="search" maxlength="80" spellcheck="false"
+               placeholder="搜索电影、剧集、书、课程…" enterkeyhint="search">
+        <button class="search-button" type="submit" id="searchButton">搜索</button>
+      </form>
+
+      <div class="hero-meta">
+        <span>15 个入口</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>多页聚合</span>
+        <span class="dot" aria-hidden="true"></span>
+        <button type="button" class="text-link" data-action="open-mini">在浮窗中搜索</button>
+        <span class="dot" aria-hidden="true"></span>
+        <button type="button" class="text-link" data-action="open-bookmarklet">划词搜索</button>
+      </div>
+
+      <div class="quick-row" id="hintList">
+        <span class="quick-label">试试</span>
+        <button type="button" class="quick" data-query="流浪地球2">流浪地球2</button>
+        <button type="button" class="quick" data-query="三体 电视剧">三体</button>
+        <button type="button" class="quick" data-query="奥本海默 4K">奥本海默</button>
+        <button type="button" class="quick" data-query="Python 编程">Python</button>
+      </div>
+
+      <div class="recent-row" id="recentRow" hidden>
+        <span class="quick-label">最近</span>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <section class="sources" id="engines" aria-labelledby="enginesTitle">
+      <div class="sources-head">
+        <h2 id="enginesTitle">搜索来源</h2>
+        <span class="source-note" id="engineSummary">15 个入口待命</span>
+      </div>
+      <div class="engine-grid" id="engineGrid">
+        <div class="engine-skeleton"></div>
+        <div class="engine-skeleton"></div>
+        <div class="engine-skeleton"></div>
+        <div class="engine-skeleton"></div>
+      </div>
+    </section>
+
+    <section class="search-state" id="searchState" hidden aria-live="polite">
+      <div class="status-line">
+        <span class="spinner" aria-hidden="true"></span>
+        <strong id="stateTitle">正在搜索</strong>
+        <span id="stateDetail">连接公开索引…</span>
+        <span class="state-count" id="stateCount">0 / 0</span>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="state-engines" id="stateEngines"></div>
+    </section>
+
+    <section class="best" id="bestSection" hidden aria-labelledby="bestTitle">
+      <article class="best-card" id="bestCard">
+        <div class="best-kicker">
+          <span>最佳匹配</span>
+          <span class="match-score" id="bestScore"><strong id="bestScoreValue">--</strong><small>分</small></span>
+        </div>
+        <h2 id="bestTitle">—</h2>
+        <p class="best-desc" id="bestDesc" hidden></p>
+        <div class="meta-row" id="bestMeta"></div>
+        <div class="reason-row" id="bestReasons"></div>
+        <div class="actions" id="bestActions">
+          <button type="button" class="button primary" data-action="save" id="bestSaveButton">
+            <span id="bestSaveLabel">一键转存</span>
+          </button>
+          <button type="button" class="button" data-action="copy">
+            复制链接
+          </button>
+          <a class="button quiet" data-action="open" id="bestOpenLink" target="_blank" rel="noopener noreferrer">
+            打开分享页
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="results" id="resultsSection" hidden aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">更多结果</h2>
+          <p class="results-summary" id="resultsSummary"></p>
+        </div>
+        <div class="tools">
+          <label class="check"><input type="checkbox" id="showDead"><span>显示失效</span></label>
+          <input class="filter" id="resultFilter" type="search" placeholder="筛选结果" aria-label="在结果中筛选">
+          <select class="select" id="sortSelect" aria-label="排序方式">
+            <option value="score">匹配度</option>
+            <option value="fresh">最新</option>
+            <option value="source">来源</option>
+          </select>
+        </div>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div class="more-row">
+        <button type="button" class="button" id="loadMoreButton" hidden>显示更多</button>
+      </div>
+    </section>
+
+    <section class="empty" id="emptySection" hidden>
+      <h2 id="emptyTitle">没有找到</h2>
+      <p id="emptyText">换一个更短的关键词，或者试试片名加年份。</p>
+      <div class="empty-actions">
+        <button type="button" class="button primary" data-action="focus-search">重新搜索</button>
+        <button type="button" class="button" data-action="open-settings">检查搜索源</button>
+      </div>
+    </section>
+
+    <section class="about" id="idlePanel">
+      <div class="about-intro">
+        <p class="kicker">简单的工作流</p>
+        <h2>搜索、比较、保存。</h2>
+        <p>不需要打开四五个网站。一个搜索框，拿到去重后的结果，再把合适的保存到自己的网盘。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span>01</span>
+          <h3>输入关键词</h3>
+          <p>片名、剧名、书名、课程名都行。中文空格和常见修饰词会自动处理。</p>
+        </div>
+        <div class="step">
+          <span>02</span>
+          <h3>看匹配度</h3>
+          <p>标题、年份、季数、画质一起参与排序。相同资源自动合并。</p>
+        </div>
+        <div class="step">
+          <span>03</span>
+          <h3>转存或复制</h3>
+          <p>先校验链接，再保存到夸克。失效链接会沉底。</p>
+        </div>
+      </div>
+      <p class="coverage-note">本轮调研了 30+ 候选入口，本工具默认接入 15 个；影视 13 个，游戏 8 个（部分源跨类型）。每个入口会按关键词自动翻页，再统一去重排序。失效或限流的源不会阻塞其他结果。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>夸克猎手 · 本地运行</span>
+    <span>只聚合公开分享链接，不托管、不存储文件</span>
+  </footer>
+
+  <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="sheet-inner" id="settingsForm">
+      <header class="sheet-head">
+        <h2 id="settingsTitle">设置</h2>
+        <button type="button" class="icon-button" data-action="close-settings" aria-label="关闭设置">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg>
+        </button>
+      </header>
+
+      <div class="sheet-body">
+        <section class="group">
+          <div class="group-head">
+            <h3>夸克账号</h3>
+            <span class="badge" id="cookieStatus">未配置</span>
+          </div>
+          <p class="help">转存需要你已登录的夸克网页 Cookie。它只保存在本机，不会发给搜索源。</p>
+          <label class="sr-only" for="cookieInput">夸克 Cookie</label>
+          <textarea class="input cookie" id="cookieInput" rows="4" spellcheck="false"
+                    placeholder="粘贴完整 Cookie，例如 __pus=...; __puus=...; b_user_id=..."></textarea>
+          <div class="inline">
+            <button type="button" class="button small" data-action="test-cookie">测试连接</button>
+            <button type="button" class="text-link muted" data-action="clear-cookie">清除 Cookie</button>
+            <span class="test-result" id="cookieTestResult" role="status"></span>
+          </div>
+          <details class="disclosure">
+            <summary>如何获取 Cookie</summary>
+            <ol>
+              <li>在浏览器打开 <a href="https://pan.quark.cn" target="_blank" rel="noopener noreferrer">pan.quark.cn</a> 并登录。</li>
+              <li>按 <kbd>F12</kbd>，切换到「网络 / Network」。</li>
+              <li>刷新页面，点任意一个发往 <code>drive-pc.quark.cn</code> 的请求。</li>
+              <li>在「请求标头」中复制 <code>Cookie</code> 的整行值。</li>
+            </ol>
+          </details>
+        </section>
+
+        <section class="group">
+          <div class="group-head"><h3>保存位置</h3></div>
+          <label class="label" for="saveDirInput">夸克网盘目录</label>
+          <div class="input-prefix"><span>/</span><input id="saveDirInput" type="text" maxlength="120" placeholder="QuarkHunter"></div>
+          <p class="help">会在此目录下按资源标题建子文件夹，再保存分享里的文件。</p>
+          <label class="toggle">
+            <input type="checkbox" id="filterAdsInput">
+            <span><strong>过滤广告文件</strong><small>跳过名称含扫码、公众号、防失联等字样的文件</small></span>
+          </label>
+        </section>
+
+        <section class="group">
+          <div class="group-head"><h3>搜索来源</h3><span class="help inline-help">至少保留一个</span></div>
+          <div class="engine-toggles" id="engineToggles"></div>
+          <label class="label" for="pansouBaseInput">PanSou 后端</label>
+          <input class="input" id="pansouBaseInput" type="url" spellcheck="false" placeholder="https://so.252035.xyz">
+          <p class="help">公开实例偶尔限流。自建 PanSou 后填入自己的地址，会稳定很多。</p>
+          <label class="label" for="verifyTopInput">链接存活校验</label>
+          <select class="select wide" id="verifyTopInput">
+            <option value="0">关闭</option>
+            <option value="4">前 4 条</option>
+            <option value="8">前 8 条</option>
+            <option value="12">前 12 条</option>
+          </select>
+        </section>
+
+        <section class="group">
+          <div class="group-head"><h3>划词搜索</h3></div>
+          <p class="help">把下面的按钮拖到浏览器书签栏。在任意网页选中文字，点一下书签，就会带着关键词打开浮窗。</p>
+          <div class="bookmarklet-row">
+            <a class="button bookmarklet" id="bookmarkletLink" href="#" draggable="true">划词搜索</a>
+            <button type="button" class="text-link" data-action="copy-bookmarklet">复制书签代码</button>
+          </div>
+          <code class="bookmarklet-code" id="bookmarkletCode"></code>
+        </section>
+
+        <section class="group">
+          <div class="group-head"><h3>结果偏好</h3></div>
+          <label class="label" for="excludeWordsInput">排除词</label>
+          <input class="input" id="excludeWordsInput" type="text" placeholder="预告, 花絮, 枪版">
+          <p class="help">用逗号分隔。命中的标题会降权并折叠到后面。</p>
+        </section>
+      </div>
+
+      <footer class="sheet-foot">
+        <button type="button" class="button" data-action="close-settings">取消</button>
+        <button type="submit" class="button primary" id="saveSettingsButton">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="save-dialog" id="saveDialog" aria-labelledby="saveDialogTitle">
+    <div class="save-dialog-inner">
+      <div class="save-visual" id="saveVisual" aria-hidden="true">
+        <span class="save-spinner"></span>
+        <svg class="save-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5"></path></svg>
+      </div>
+      <h2 id="saveDialogTitle">正在转存…</h2>
+      <p id="saveDialogText">正在读取分享目录。</p>
+      <div class="save-result" id="saveResult" hidden></div>
+      <div class="save-actions">
+        <a class="button primary" id="saveOpenDrive" href="https://pan.quark.cn/list#/list/all" target="_blank" rel="noopener noreferrer" hidden>打开夸克网盘</a>
+        <button type="button" class="button" data-action="close-save">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
